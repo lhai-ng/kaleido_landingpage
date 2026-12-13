@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.zip
 *.blend1
+tools/note/out/

@@ -204,7 +204,7 @@ export function initWywdIntro() {
     onRefreshInit: () => { g = geo(); },
     onRefresh: render,
     onUpdate: (self) => setFull(self.isActive && self.progress >= fullAt - 0.01),
-    onLeave: () => { video.pause(); setFull(false); dispatchEvent(new Event('nav:show')); },
-    onLeaveBack: () => { video.pause(); setFull(false); dispatchEvent(new Event('nav:show')); },
+    onLeave: () => { video.pause(); setFull(false); },
+    onLeaveBack: () => { video.pause(); setFull(false); },
   });
 }

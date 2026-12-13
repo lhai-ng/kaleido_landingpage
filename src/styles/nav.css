@@ -40,7 +40,15 @@
   .nav.is-open .nav__menu span:nth-child(3) { transform: translateY(-0.65rem) rotate(-45deg); }
   .nav__drawer { position: absolute; display: flex; flex-direction: column; gap: 1.6rem; left: -0.2rem; right: -0.2rem; top: calc(100% + 0.8rem);
     padding: 2rem 1.6rem; background: var(--paper); border: 0.2rem solid var(--ink); border-radius: 0.5rem;
-    font-size: 1.8rem; opacity: 0; visibility: hidden; transform: translateY(-1rem); transition: opacity .25s, transform .25s, visibility .25s; }
+    font-size: 1.8rem; visibility: hidden;
+    /* opens as a wipe from the top edge down (clip-path), closes back up */
+    clip-path: inset(0 0 100% 0 round 0.5rem);
+    transition: clip-path .5s cubic-bezier(.76,0,.24,1), visibility 0s linear .5s; }
   .nav__drawer .nav__cta { position: static; width: 100%; }
-  .nav.is-open .nav__drawer { opacity: 1; visibility: visible; transform: none; }
+  .nav.is-open .nav__drawer { visibility: visible; clip-path: inset(0 0 0 0 round 0.5rem); transition: clip-path .55s cubic-bezier(.76,0,.24,1), visibility 0s; }
+  /* links: each word rises out of its own mask, line after line, like the hero intro (masks built in nav.js) */
+  .nav__drawer .rv__i { transform: translateY(115%); transition: transform .35s cubic-bezier(.55,0,1,.45); }
+  .nav.is-open .nav__drawer .rv__i { transform: none; transition: transform .8s cubic-bezier(.22,1,.36,1) calc(.18s + var(--i, 0) * .07s); }
+  .nav__drawer > .nav__cta { transform: translateY(1.2rem); opacity: 0; transition: transform .3s, opacity .3s; }
+  .nav.is-open .nav__drawer > .nav__cta { transform: none; opacity: 1; transition: transform .8s cubic-bezier(.22,1,.36,1) .4s, opacity .6s .4s; }
 }

@@ -28,7 +28,7 @@ npm run preview    # xem thử bản build
 | `src/js/*.js` | Mỗi hiệu ứng một module (xem `CLAUDE.md`) |
 | `public/assets/` | Ảnh, SVG, video, font, model 3D |
 | `viewer.html` | Trang xem thử nhiều khổ thiết bị cùng lúc |
-| `tools/` | Script phụ trợ đã dùng khi dựng (tải asset từ Figma, sửa ảnh ghim, dựng model note bằng Blender) |
+| `tools/note/` | Nguồn model note giấy 3D: `sticky-note.blend` và script Blender `build_note.py` dựng lại nó |
 
 ## Hướng dẫn cho Claude
 

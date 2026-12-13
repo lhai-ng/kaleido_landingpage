@@ -36,7 +36,7 @@ Thêm trigger mới thì đặt đúng chỗ theo vị trí section trên trang.
 | File | Việc |
 |---|---|
 | `intro.js` | Hiệu ứng mở đầu ở hero: chữ trồi lên từng dòng; các hộp highlight k6/k10/k16 trồi cùng chữ |
-| `nav.js` | Menu: link nội trang cuộn qua Lenis; sự kiện `nav:show` |
+| `nav.js` | Menu: link nội trang cuộn qua Lenis; menu mobile mở bằng clip-path, chữ link trồi lên như hero. Ẩn menu do `wywd-intro.js` (`is-away`) và `footer-reveal.js` (`is-hidden`) điều khiển |
 | `wywd-intro.js` | Đoạn video: mở khung + phóng to là **một tiến trình liên tục** (`seq.u`), giữ toàn màn hình một đoạn ngắn; menu ẩn (`is-away`) khi video full hoặc đang phát |
 | `what-you-will-do.js` | Dải 4 thẻ: desktop kéo ngang (Draggable), tablet cuộn dọc đẩy ngang (pin), mobile xếp chồng |
 | `wywd-motion.js` | Thẻ treo trên dây: lắc 3D, dây vẽ live (vật lý), dây được uốn để đi qua tâm các chấm tròn |
@@ -50,6 +50,12 @@ Thêm trigger mới thì đặt đúng chỗ theo vị trí section trên trang.
 | `faq.js` | Accordion FAQ (câu đầu đóng sẵn) |
 | `grid.js` | Vẽ lưới nền bằng các `<i>` khớp pixel thiết bị; section có `--gc` thì lưới đọc màu live từ biến đó |
 | `scrollbar.js`, `cursor.js` | Thanh cuộn và con trỏ tuỳ biến |
+
+## Model note 3D
+
+Nguồn ở `tools/note/` (`sticky-note.blend` + `build_note.py`). Dựng lại bằng Blender (chạy nền):
+`blender --background --factory-startup --python tools/note/build_note.py -- tools/note/out`
+rồi chép `tools/note/out/sticky-note.glb` vào `public/assets/think/sticky-note.glb`. `tools/note/out/` không đưa lên git.
 
 ## Chỗ dễ sai (đã từng gặp)
 

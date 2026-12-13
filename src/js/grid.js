@@ -25,7 +25,7 @@ const colourOf = (el) => {
 
 let lastKey = '';
 
-export function drawGrid() {
+function drawGrid() {
   const dpr = devicePixelRatio || 1;
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const period = 4.8 * rem, first = 4.75 * rem;
