@@ -35,7 +35,7 @@ Thêm trigger mới thì đặt đúng chỗ theo vị trí section trên trang.
 
 | File | Việc |
 |---|---|
-| `intro.js` | Hiệu ứng mở đầu ở hero: chữ trồi lên từng dòng; các hộp highlight k6/k10/k16 trồi cùng chữ; nút mở từ dưới lên (clip-path) với chữ trồi trong nút; link gạch chân tạm để từng chữ tự gạch (không hở chấm) |
+| `intro.js` | Hiệu ứng mở đầu ở hero: chữ trồi lên từng dòng; các hộp highlight k6/k10/k16 trồi cùng chữ; cả nút (k19) trồi lên từ mép che như một chữ; link gạch chân tạm để từng chữ tự gạch (không hở chấm) |
 | `nav.js` | Menu: link nội trang cuộn qua Lenis; menu mobile mở bằng clip-path, chữ link trồi lên như hero. Ẩn menu do `wywd-intro.js` (`is-away`) và `footer-reveal.js` (`is-hidden`) điều khiển |
 | `wywd-intro.js` | Đoạn video: mở khung + phóng to là **một tiến trình liên tục** (`seq.u`), giữ toàn màn hình một đoạn ngắn; menu ẩn (`is-away`) khi video full hoặc đang phát |
 | `what-you-will-do.js` | Dải 4 thẻ: desktop kéo ngang (Draggable), tablet cuộn dọc đẩy ngang (pin), mobile xếp chồng |

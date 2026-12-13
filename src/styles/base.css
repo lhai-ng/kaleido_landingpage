@@ -130,7 +130,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 
 /* Page-load intro (js/intro.js): words rise out of a clipping mask */
-.intro .s-hero .k1, .intro .s-hero .ti, .intro .s-hero .k21, .intro .s-hero .k22, .intro .s-hero :is(.k6, .k10, .k16), .intro [data-nav] { visibility: hidden; }
+.intro .s-hero .k1, .intro .s-hero .ti, .intro .s-hero .k19, .intro .s-hero .k22, .intro .s-hero :is(.k6, .k10, .k16), .intro [data-nav] { visibility: hidden; }
 .rv { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0 0.18em; margin: -0.1em 0 -0.18em; }
 .rv__i { display: inline-block; will-change: transform; }
 .rv, .rv__i { text-decoration: inherit; text-underline-offset: inherit; }

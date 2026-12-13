@@ -1,6 +1,6 @@
 // Page-load intro: hero text rises row by row (each row in one piece) out of its own hidden overflow, together
-// with the highlight boxes behind the marked words; the button opens upward with its label rising in it,
-// in its place between the rows; the menu bar drops in from above.
+// with the highlight boxes behind the marked words; the button rises the same way as one piece, in its
+// place between the rows; the menu bar drops in from above.
 // index.html adds `intro` to <html> before first paint so nothing flashes before this runs.
 import { gsap } from 'gsap';
 
@@ -79,15 +79,16 @@ export async function initIntro() {
     el.style.textDecorationColor = 'transparent';
   }
 
-  // the button: its box opens from the bottom edge up while its label rises inside it, like a word
-  const btn = document.querySelector('.s-hero .k21');
-  const label = btn?.querySelector('.arw');
-  const button = btn && label && btn.offsetWidth ? { btn, label, y: btn.getBoundingClientRect().top } : null;
-  if (button) {
-    btn.style.overflow = 'clip';
-    gsap.set(btn, { clipPath: 'inset(100% 0% 0% 0%)' });
-    gsap.set(label, { yPercent: 115, force3D: true });
-  }
+  // the button rises whole out of its own place, like a word out of its mask: it moves up from one
+  // height below while a clip keeps only what is already inside its final box
+  const btn = document.querySelector('.s-hero .k19');   // the whole button: box (k20) + label (k21)
+  const button = btn && btn.offsetWidth ? { btn, y: btn.getBoundingClientRect().top, p: 1 } : null;
+  const lift = () => {
+    const p = button.p;
+    button.btn.style.translate = p ? `0 ${(p * 100).toFixed(3)}%` : '';
+    button.btn.style.clipPath = p ? `inset(0 0 ${(p * 100).toFixed(3)}% 0)` : '';
+  };
+  if (button) lift();
 
   gsap.set(words, { yPercent: 115, force3D: true });
   // The menu is centred with transform: translateX(-50%). Leave that alone and slide it with the
@@ -105,7 +106,7 @@ export async function initIntro() {
       el.style.textDecorationColor = '';
       for (const w of el.querySelectorAll('.rv__i')) { w.style.textDecoration = ''; w.style.textUnderlineOffset = ''; }
     }
-    if (button) { gsap.set(button.btn, { clearProps: 'clipPath' }); gsap.set(button.label, { clearProps: 'transform' }); button.btn.style.overflow = ''; }
+    if (button) { button.p = 0; lift(); }
     if (nav) nav.style.willChange = '';
   } });
   if (nav) tl.to(drop, { y: 0, duration: 0.9, ease: 'power3.out', onUpdate: put }, 0);
@@ -113,8 +114,7 @@ export async function initIntro() {
   const slot = button ? rows.filter((r) => r.y < button.y).length : -1;
   const atOf = (i) => 0.1 + (i + (button && i >= slot ? 1 : 0)) * 0.09;
   if (button) {
-    tl.to(button.btn, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power3.out' }, atOf(slot) - 0.09)
-      .to(button.label, { yPercent: 0, duration: 0.9, ease: 'power3.out' }, atOf(slot) - 0.04);
+    tl.to(button, { p: 0, duration: 0.9, ease: 'power3.out', onUpdate: lift }, atOf(slot));
   }
   rows.forEach((r, i) => {
     const at = atOf(i);
