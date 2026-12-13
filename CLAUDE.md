@@ -35,7 +35,7 @@ Thêm trigger mới thì đặt đúng chỗ theo vị trí section trên trang.
 
 | File | Việc |
 |---|---|
-| `intro.js` | Hiệu ứng mở đầu ở hero: chữ trồi lên từng dòng; các hộp highlight k6/k10/k16 trồi cùng chữ |
+| `intro.js` | Hiệu ứng mở đầu ở hero: chữ trồi lên từng dòng; các hộp highlight k6/k10/k16 trồi cùng chữ; nút mở từ dưới lên (clip-path) với chữ trồi trong nút; link gạch chân tạm để từng chữ tự gạch (không hở chấm) |
 | `nav.js` | Menu: link nội trang cuộn qua Lenis; menu mobile mở bằng clip-path, chữ link trồi lên như hero. Ẩn menu do `wywd-intro.js` (`is-away`) và `footer-reveal.js` (`is-hidden`) điều khiển |
 | `wywd-intro.js` | Đoạn video: mở khung + phóng to là **một tiến trình liên tục** (`seq.u`), giữ toàn màn hình một đoạn ngắn; menu ẩn (`is-away`) khi video full hoặc đang phát |
 | `what-you-will-do.js` | Dải 4 thẻ: desktop kéo ngang (Draggable), tablet cuộn dọc đẩy ngang (pin), mobile xếp chồng |
@@ -63,6 +63,7 @@ rồi chép `tools/note/out/sticky-note.glb` vào `public/assets/think/sticky-no
 - **Trigger kết thúc ở `end: 'max'`**: tại đáy trang ScrollTrigger coi là đã rời vùng → dùng `onEnter/onLeaveBack` thay vì `onToggle`.
 - **Đối tượng bị transform** (footer parallax): đừng dùng chính nó làm trigger; dùng phần tử đứng yên (ví dụ `main`).
 - **Mesh soi gương** (scale x âm) trong three.js: three.js tự đảo winding, shader không cần lật thêm.
+- **Tìm asset thừa**: đừng chỉ grep tên file — `cursor.js` ghép tên lúc chạy (`${name}@2x.png`, `@3x`), xoá nhầm là mất con trỏ.
 - **Ảnh**: ảnh dưới hero có `loading="lazy"`, trừ dải thẻ kéo ngang (ảnh nằm ngoài màn hình bên phải, phải tải sẵn).
 - `body` và `html` dùng `overflow-x: clip` (không phải `hidden`) để không tạo scroll container, tránh hỏng pin.
 - Tôn trọng `prefers-reduced-motion`: các module đều tự tắt hiệu ứng khi người dùng bật giảm chuyển động.
