@@ -3,8 +3,8 @@
 //   2. "What you" and "will do" part to the left and right, and the video opens between them
 //      (clip-path from a thin vertical line to the full frame) - this is the design's own layout
 //   3. the two halves run off the screen while the video grows to cover the whole viewport
-// Once it covers the screen: the cursor says "Click to play" / "Click to pause", a click plays with
-// sound, and a slim control bar (play/pause, time, seek, volume) shows. Scrolling away pauses it.
+// Once it covers the screen: the cursor says "Click to play" / "Click to pause", a click plays (at the
+// volume the viewer set), and a slim control bar (play/pause, time, seek, volume) shows. Scrolling away pauses it.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -42,10 +42,13 @@ export function initWywdIntro() {
     sec.classList.toggle('is-muted', video.muted || video.volume === 0);
     playBtn.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
     muteBtn.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
-    vol.style.setProperty('--v', `${(video.muted ? 0 : video.volume) * 100}%`);
+    const level = video.muted ? 0 : video.volume;
+    vol.style.setProperty('--v', `${level * 100}%`);
+    if (document.activeElement !== vol) vol.value = level;
     setLabel();
   };
-  const play = () => { video.muted = false; if (video.volume === 0) video.volume = 1; video.play().catch(() => {}); };
+  // play keeps whatever volume / mute the viewer has set
+  const play = () => { video.play().catch(() => {}); };
   const toggle = () => (video.paused ? play() : video.pause());
   ['play', 'pause', 'volumechange', 'ended'].forEach((e) => video.addEventListener(e, sync));
   video.addEventListener('loadedmetadata', () => { dur.textContent = fmt(video.duration); });
