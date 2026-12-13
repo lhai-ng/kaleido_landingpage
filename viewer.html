@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaleido - device viewer</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/kaleido-mark.svg">
+  <style>
+    :root { --ink:#111236; --paper:#f5f1ec; --line:rgba(17,18,54,.14); --muted:rgba(17,18,54,.6); }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; background: #e9e4dc; color: var(--ink);
+      font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button, select, input { font: inherit; color: inherit; }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px;
+      background: var(--paper); border-bottom: 1px solid var(--line); }
+    .bar h1 { margin: 0 10px 0 0; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .bar h1 img { width: 20px; height: 20px; }
+    .grp { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .grp button { border: 0; background: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .grp button:hover { background: rgba(17,18,54,.06); }
+    .grp button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .sp { flex: 1; }
+    .field { display: flex; align-items: center; gap: 6px; }
+    .field input { width: 64px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .field input[type="text"] { width: 160px; }
+    .ico { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+    .ico:hover { background: rgba(17,18,54,.06); }
+    .ico[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+    .stage { flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; gap: 28px; align-items: flex-start; justify-content: center; }
+    .stage.all { flex-wrap: wrap; justify-content: center; align-content: flex-start; row-gap: 36px; }
+    .dev { flex: none; display: flex; flex-direction: column; gap: 8px; }
+    .dev header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; color: var(--muted); max-width: var(--fw, none); }
+    .stage.all .dev header { flex-direction: column; gap: 0; }
+    .dev header b { color: var(--ink); font-weight: 600; }
+    .frame { position: relative; overflow: hidden; background: #fff; border-radius: 10px;
+      box-shadow: 0 0 0 1px rgba(17,18,54,.18), 0 18px 40px -18px rgba(17,18,54,.45); }
+    .frame.phone { border-radius: 26px; box-shadow: 0 0 0 8px #15152a, 0 0 0 9px #33334d, 0 24px 50px -20px rgba(17,18,54,.6); }
+    .frame.tab { border-radius: 18px; box-shadow: 0 0 0 10px #15152a, 0 0 0 11px #33334d, 0 24px 50px -20px rgba(17,18,54,.6); }
+    .frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--paper); }
+    .stage.phone-pad .dev { padding: 10px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1><img src="/assets/kaleido-mark.svg" alt="">Device viewer</h1>
+    <div class="grp" role="group" aria-label="Device" data-devices></div>
+    <button class="ico" type="button" data-all aria-pressed="false" title="Show every device side by side">All devices</button>
+    <button class="ico" type="button" data-rotate title="Rotate (swap width and height)">Rotate</button>
+    <div class="field">
+      <input type="number" min="240" max="3840" data-w aria-label="Width"> ×
+      <input type="number" min="240" max="3000" data-h aria-label="Height">
+    </div>
+    <div class="sp"></div>
+    <div class="field">
+      <label for="vz">Zoom</label>
+      <div class="grp" role="group" aria-label="Zoom" data-zooms>
+        <button type="button" data-z="fit" aria-pressed="true">Fit</button>
+        <button type="button" data-z="0.5">50%</button>
+        <button type="button" data-z="0.75">75%</button>
+        <button type="button" data-z="1">100%</button>
+      </div>
+    </div>
+    <div class="field"><input id="vz" type="text" data-url value="/" aria-label="Page path"></div>
+    <button class="ico" type="button" data-sync aria-pressed="true" title="Scroll all frames together">Sync scroll</button>
+    <button class="ico" type="button" data-reload title="Reload frames">Reload</button>
+  </div>
+  <main class="stage" data-stage></main>
+
+  <script>
+    const DEVICES = [
+      { id: 'desktop', name: 'Desktop', w: 1440, h: 900, kind: 'desk' },
+      { id: 'laptop', name: 'Laptop', w: 1280, h: 800, kind: 'desk' },
+      { id: 'small', name: 'Small laptop', w: 1024, h: 768, kind: 'desk' },
+      { id: 'ipad', name: 'iPad', w: 768, h: 1024, kind: 'tab' },
+      { id: 'ipad-air', name: 'iPad Air', w: 820, h: 1180, kind: 'tab' },
+      { id: 'iphone', name: 'iPhone 15', w: 393, h: 852, kind: 'phone' },
+      { id: 'android', name: 'Android', w: 360, h: 800, kind: 'phone' },
+    ];
+    const $ = (s) => document.querySelector(s);
+    const stage = $('[data-stage]');
+    const q = new URLSearchParams(location.search);
+    const state = {
+      dev: q.get('d') || 'desktop',
+      w: +q.get('w') || 0, h: +q.get('h') || 0,
+      all: q.get('all') === '1',
+      zoom: q.get('z') || 'fit',
+      url: q.get('u') || '/',
+      sync: true,
+    };
+
+    // device buttons
+    const devGroup = $('[data-devices]');
+    for (const d of DEVICES) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = d.name; b.dataset.id = d.id; b.title = `${d.w} × ${d.h}`;
+      b.onclick = () => { state.dev = d.id; state.w = d.w; state.h = d.h; state.all = false; render(); };
+      devGroup.append(b);
+    }
+    const cur = () => DEVICES.find((d) => d.id === state.dev) || DEVICES[0];
+    if (!state.w) { state.w = cur().w; state.h = cur().h; }
+
+    $('[data-all]').onclick = () => { state.all = !state.all; render(); };
+    $('[data-rotate]').onclick = () => { [state.w, state.h] = [state.h, state.w]; state.dev = 'custom'; render(); };
+    $('[data-w]').onchange = (e) => { state.w = clampN(e.target.value, 240, 3840); state.dev = 'custom'; render(); };
+    $('[data-h]').onchange = (e) => { state.h = clampN(e.target.value, 240, 3000); state.dev = 'custom'; render(); };
+    $('[data-url]').onchange = (e) => { state.url = e.target.value || '/'; render(true); };
+    $('[data-reload]').onclick = () => render(true);
+    $('[data-sync]').onclick = (e) => { state.sync = !state.sync; e.currentTarget.setAttribute('aria-pressed', state.sync); };
+    for (const b of document.querySelectorAll('[data-z]')) b.onclick = () => { state.zoom = b.dataset.z; layout(); syncUI(); saveURL(); };
+    const clampN = (v, a, b) => Math.min(b, Math.max(a, Math.round(+v || a)));
+
+    function list() {
+      if (state.all) return DEVICES;
+      const d = cur();
+      return [{ ...d, id: state.dev, name: state.dev === 'custom' ? 'Custom' : d.name, w: state.w, h: state.h,
+        kind: state.w >= 1024 ? 'desk' : state.w >= 600 ? 'tab' : 'phone' }];
+    }
+
+    let frames = [];
+    function render(force) {
+      const want = list().map((d) => `${d.w}x${d.h}`).join() + state.url;
+      if (!force && stage.dataset.key === want) { layout(); syncUI(); saveURL(); return; }
+      stage.dataset.key = want;
+      stage.innerHTML = '';
+      stage.classList.toggle('all', state.all);
+      frames = list().map((d) => {
+        const wrap = document.createElement('section');
+        wrap.className = 'dev';
+        const bp = d.w >= 1024 ? 'desktop' : d.w >= 600 ? 'tablet' : 'mobile';
+        wrap.innerHTML = `<header><b>${d.name}</b><span>${d.w} × ${d.h} · ${bp}</span></header>`;
+        const box = document.createElement('div');
+        box.className = 'frame ' + d.kind;
+        const f = document.createElement('iframe');
+        f.title = `${d.name} preview`;
+        f.width = d.w; f.height = d.h;
+        f.src = state.url;
+        f.addEventListener('load', () => hookScroll(f));
+        box.append(f); wrap.append(box); stage.append(wrap);
+        return { d, box, f };
+      });
+      layout(); syncUI(); saveURL();
+    }
+
+    function layout() {
+      const pad = 48, head = 30;
+      const availW = stage.clientWidth - pad, availH = stage.clientHeight - pad - head;
+      let s;
+      if (state.zoom !== 'fit') s = +state.zoom;
+      else if (state.all) {
+        // fit every device in one row at the same scale
+        const n = frames.length, sumW = frames.reduce((a, x) => a + x.d.w, 0);
+        const maxH = Math.max(...frames.map((x) => x.d.h));
+        // one row if it is still readable, otherwise wrap onto more rows at a readable size
+        s = Math.min((availW - 28 * (n - 1) - 22 * n) / sumW, availH / maxH, 1);
+        if (s < 0.3) s = Math.min(0.3, availH / maxH, (availW - 22) / Math.max(...frames.map((x) => x.d.w)));
+      } else {
+        const d = frames[0].d;
+        s = Math.min(availW / d.w, availH / d.h, 1);
+      }
+      for (const { d, box, f } of frames) {
+        box.style.width = d.w * s + 'px';
+        box.parentElement.style.setProperty('--fw', d.w * s + 'px');
+        box.style.height = d.h * s + 'px';
+        f.style.transform = `scale(${s})`;
+      }
+    }
+
+    // keep frames scrolled to the same relative position
+    let lock = false;
+    function hookScroll(f) {
+      const w = f.contentWindow;
+      try {
+        w.addEventListener('scroll', () => {
+          if (!state.sync || lock || frames.length < 2) return;
+          const de = w.document.documentElement;
+          const p = w.scrollY / Math.max(1, de.scrollHeight - w.innerHeight);
+          lock = true;
+          for (const o of frames) {
+            if (o.f === f) continue;
+            const ow = o.f.contentWindow, od = ow.document.documentElement;
+            ow.scrollTo(0, p * (od.scrollHeight - ow.innerHeight));
+          }
+          requestAnimationFrame(() => (lock = false));
+        }, { passive: true });
+      } catch (e) { /* cross-origin page: no sync */ }
+    }
+
+    function syncUI() {
+      for (const b of devGroup.children) b.setAttribute('aria-pressed', String(!state.all && b.dataset.id === state.dev));
+      $('[data-all]').setAttribute('aria-pressed', String(state.all));
+      for (const b of document.querySelectorAll('[data-z]')) b.setAttribute('aria-pressed', String(b.dataset.z === state.zoom));
+      $('[data-w]').value = state.w; $('[data-h]').value = state.h;
+      $('[data-w]').disabled = $('[data-h]').disabled = $('[data-rotate]').disabled = state.all;
+      $('[data-url]').value = state.url;
+    }
+
+    function saveURL() {
+      const p = new URLSearchParams();
+      if (state.all) p.set('all', '1'); else { p.set('d', state.dev); p.set('w', state.w); p.set('h', state.h); }
+      if (state.zoom !== 'fit') p.set('z', state.zoom);
+      if (state.url !== '/') p.set('u', state.url);
+      history.replaceState(null, '', '?' + p);
+    }
+
+    addEventListener('resize', layout);
+    render();
+  </script>
+</body>
+</html>

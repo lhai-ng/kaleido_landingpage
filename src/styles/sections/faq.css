@@ -1,0 +1,59 @@
+/* generated from Figma: 2066:265 / 2084:933 / 2096:871 */
+.s-faq .k1{font-family:var(--paq);font-weight:400;color:#111236}
+.s-faq .k40{font-family:var(--cav);font-weight:400;color:#3e7f7c}
+@media (min-width:1024px){
+.s-faq .gv{left:4.75rem;top:0;width:134.5rem;height:116rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-faq .gh{top:4.75rem;left:0;height:105.7rem;width:144rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-faq{background:#f5f1ec}
+.s-faq .k1{left:31.6rem;top:13.2rem;width:81rem;height:7.9rem;font-size:7.2rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre}
+.s-faq .k37{left:105.8rem;top:21.2rem;width:3.48rem;height:3.48rem}
+.s-faq .k38{left:105.8rem;top:21.2rem;width:3.48rem;height:3.48rem}
+.s-faq .k40{left:0.3rem;top:5.14rem;width:17.5rem;height:2.8rem;transform:matrix(0.9744,-0.225,0.225,0.9744,0,0);font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:center;white-space:pre-wrap}
+.s-faq .k41{left:0.49rem;top:1.29rem;width:19.03rem;height:6.05rem}
+.s-faq .k39{left:102.6rem;top:22rem;width:19.89rem;height:8.34rem}
+}
+@media (min-width:600px) and (max-width:1023.98px){
+.s-faq .gv{left:4.75rem;top:0;width:67.3rem;height:112rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-faq .gh{top:4.75rem;left:0;height:100.9rem;width:76.8rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-faq{background:#f5f1ec}
+.s-faq .k1{left:4.2rem;top:16rem;width:68.6rem;height:6.7rem;font-size:6.1rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre}
+.s-faq .k37{display:none}
+.s-faq .k38{left:58.8rem;top:22.7rem;width:3.48rem;height:3.48rem}
+.s-faq .k40{left:0.3rem;top:5.14rem;width:17.5rem;height:2.8rem;transform:matrix(0.9744,-0.225,0.225,0.9744,0,0);font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:center;white-space:pre-wrap}
+.s-faq .k41{left:0.48rem;top:1.29rem;width:19.03rem;height:6.05rem}
+.s-faq .k39{left:55.6rem;top:23.5rem;width:19.89rem;height:8.34rem}
+}
+@media (max-width:599.98px){
+.s-faq .gv{left:4.75rem;top:0;width:24.1rem;height:117.6rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-faq .gh{top:4.75rem;left:0;height:105.7rem;width:36rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-faq{background:#f5f1ec}
+.s-faq .k1{left:1.6rem;top:11.2rem;width:32.8rem;height:8.8rem;font-size:4rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-faq .k37{left:17.8rem;top:19.6rem;width:3.48rem;height:3.48rem}
+.s-faq .k38{left:17.8rem;top:19.6rem;width:3.48rem;height:3.48rem}
+.s-faq .k40{left:0.3rem;top:5.14rem;width:17.5rem;height:2.8rem;transform:matrix(0.9744,-0.225,0.225,0.9744,0,0);font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:center;white-space:pre-wrap}
+.s-faq .k41{left:0.49rem;top:1.29rem;width:19.03rem;height:6.05rem}
+.s-faq .k39{left:14.6rem;top:20.4rem;width:19.89rem;height:8.34rem}
+}
+
+
+/* ---- accordion (flows, so the section grows with the open answer) ---- */
+.s-faq .faq-list{position:relative;z-index:1;margin-left:var(--l);width:var(--w);padding:var(--top) 0 var(--bot)}
+.s-faq .faq-group+.faq-group{margin-top:calc(4rem - max(1px,.1rem))}
+.s-faq .faq-h{margin:0 0 var(--hgap) var(--in);font-family:var(--paq);font-weight:400;font-size:var(--hfs);line-height:1.1;letter-spacing:0}
+.s-faq .faq-item{border-top:max(1px,.1rem) solid rgba(17,18,54,.5)}
+.s-faq .faq-item:last-child{border-bottom:max(1px,.1rem) solid rgba(17,18,54,.5)}
+.s-faq .faq-btn{display:flex;align-items:center;justify-content:space-between;gap:2rem;width:100%;margin:0;padding:var(--pt) 1.6rem calc(var(--pb) - max(1px,.1rem)) var(--in);border:0;background:none;text-align:left;font:inherit;color:#111236;cursor:pointer}
+.s-faq .faq-qt{font-family:var(--paq);font-weight:300;font-size:var(--qfs);line-height:1.5;letter-spacing:.02em}
+.s-faq .faq-btn:focus-visible{outline:2px solid #111236;outline-offset:-2px}
+.s-faq .fq{position:relative;flex:none;width:1.2rem;height:1.2rem;color:rgba(17,18,54,.7)}
+.s-faq .fq i{position:absolute;left:0;top:calc(50% - .1rem);width:100%;height:.2rem;background:currentColor;will-change:transform}
+.s-faq .faq-a{display:flow-root;overflow:hidden}
+.s-faq .faq-a p{margin:var(--qa) 0 var(--ab) var(--in);max-width:var(--aw);font-family:var(--paq);font-weight:300;font-size:1.6rem;line-height:1.5;letter-spacing:.02em;color:#111236;opacity:.9}
+.s-faq .faq-more{margin:calc(var(--more) - max(1px,.1rem)) 0 0;font-family:var(--cav);font-weight:400;font-size:2rem;line-height:1.5;letter-spacing:.02em;color:#000}
+.s-faq .faq-more a{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+@media (min-width:1024px){.s-faq .faq-list{--l:37.8rem;--w:68.4rem;--in:.6rem;--top:30.4rem;--bot:4.6rem;--hfs:3.2rem;--hgap:1.3rem;--pt:1.2rem;--pb:1rem;--qfs:2rem;--qa:0rem;--ab:2.4rem;--aw:56rem;--more:4.8rem}}
+@media (min-width:600px) and (max-width:1023.98px){.s-faq .faq-list{--l:11.4rem;--w:54.1rem;--in:.8rem;--top:30.8rem;--bot:4.6rem;--hfs:2.7rem;--hgap:1.2rem;--pt:1.4rem;--pb:1.4rem;--qfs:1.6rem;--qa:-.2rem;--ab:2.4rem;--aw:53.3rem;--more:4.8rem}}
+@media (max-width:599.98px){.s-faq .faq-list{--l:1.6rem;--w:32.8rem;--in:0rem;--top:32.8rem;--bot:3rem;--hfs:2.3rem;--hgap:1.1rem;--pt:1.4rem;--pb:1.4rem;--qfs:1.6rem;--qa:-.4rem;--ab:2rem;--aw:30rem;--more:3.6rem}}
+.s-faq .faq-h.k2{color:#7a5a45}
+.s-faq .faq-h.k3{color:#4f7f5e}
+.s-faq .faq-h.k4{color:#b0647e}

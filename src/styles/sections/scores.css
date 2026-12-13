@@ -1,0 +1,86 @@
+/* generated from Figma: 2064:257 / 2084:579 / 2096:534 */
+.s-scores .k1{font-family:var(--paq);font-weight:400;color:#111236}
+.s-scores .k3{font-family:var(--cav);font-weight:400;color:#b0647e}
+.s-scores .k6{font-family:var(--paq);font-weight:300;color:#111236}
+.s-scores .k7{font-family:var(--paq);font-weight:300;color:#111236}
+.s-scores .k10{overflow:hidden}
+.s-scores .k11{overflow:hidden}
+.s-scores .k12{font-family:var(--cav);font-weight:400;color:#111236}
+.s-scores .k13{font-family:var(--cav);font-weight:400;color:#111236}
+.s-scores .k14{font-family:var(--cav);font-weight:700;color:#b0647e}
+.s-scores .k16{overflow:hidden}
+@media (min-width:1024px){
+.s-scores .gv{left:4.75rem;top:0;width:134.5rem;height:90rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-scores .gh{top:4.75rem;left:0;height:76.9rem;width:144rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-scores{background:#f5f1ec}
+.s-scores .stage{height:90rem}
+.s-scores .k1{left:37.8rem;top:13.2rem;width:60rem;height:22rem;font-size:10rem;line-height:1.1;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k3{left:4.36rem;top:2.94rem;width:15.2rem;height:5.2rem;font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k4{left:0.3rem;top:0.62rem;width:20.07rem;height:10.13rem}
+.s-scores .k2{left:73.6rem;top:30.6rem;width:20.76rem;height:11.31rem}
+.s-scores .k5{left:68rem;top:31rem;width:6.26rem;height:4.64rem}
+.s-scores .k6{left:37.8rem;top:43.6rem;width:41.6rem;height:15.2rem;font-size:2rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k7{left:37.8rem;top:63.6rem;width:41.2rem;height:15.2rem;font-size:2rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k10>img{width:136.6548%;height:122.9292%;left:-18.2384%;top:-11.5246%}
+.s-scores .k10{left:2.93rem;top:1.57rem;width:30rem;height:22.2rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0)}
+.s-scores .k11>img{width:100%;height:100%;left:0;top:0;object-fit:cover}
+.s-scores .k11{left:1.17rem;top:1.22rem;width:9.6rem;height:9.6rem;transform:matrix(0.9925,0.1219,-0.1219,0.9925,0,0)}
+.s-scores .k12{left:5.36rem;top:13.61rem;width:26.25rem;height:2.25rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.1rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k13{left:5.55rem;top:16.62rem;width:26.93rem;height:2.7rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.1rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k14{left:10.01rem;top:7.32rem;width:16.2rem;height:3.1rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.4rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre}
+.s-scores .k9{left:0;top:1.23rem;width:34.05rem;height:23.74rem}
+.s-scores .k16>img{width:171.5297%;height:157.0738%;left:-43.3428%;top:-27.6904%}
+.s-scores .k16{left:0.01rem;top:0;width:3.59rem;height:4.2rem}
+.s-scores .k15{left:17.73rem;top:0;width:3.6rem;height:4.2rem}
+.s-scores .k8{left:83.44rem;top:52.8rem;width:34.05rem;height:24.97rem}
+}
+@media (min-width:600px) and (max-width:1023.98px){
+.s-scores .gv{left:4.75rem;top:0;width:67.3rem;height:102.4rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-scores .gh{top:4.75rem;left:0;height:91.3rem;width:76.8rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-scores{background:#f5f1ec}
+.s-scores .stage{height:102.4rem}
+.s-scores .k1{left:11.4rem;top:16rem;width:48rem;height:17.6rem;font-size:8rem;line-height:1.1;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k3{left:4.36rem;top:2.94rem;width:15.2rem;height:5.2rem;font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k4{left:0.3rem;top:0.62rem;width:20.07rem;height:10.13rem}
+.s-scores .k2{left:41rem;top:27.9rem;width:20.76rem;height:11.31rem}
+.s-scores .k5{left:35.4rem;top:28.3rem;width:6.26rem;height:4.64rem}
+.s-scores .k6{left:11.4rem;top:40rem;width:35.4rem;height:12rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k7{left:11.4rem;top:55.2rem;width:35.4rem;height:12rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k10>img{width:136.6548%;height:122.9292%;left:-18.2384%;top:-11.5246%}
+.s-scores .k10{left:2.93rem;top:1.57rem;width:30rem;height:22.2rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0)}
+.s-scores .k11>img{width:100%;height:100%;left:0;top:0;object-fit:cover}
+.s-scores .k11{left:1.17rem;top:1.22rem;width:9.6rem;height:9.6rem;transform:matrix(0.9925,0.1219,-0.1219,0.9925,0,0)}
+.s-scores .k12{left:5.36rem;top:13.61rem;width:26.25rem;height:2.25rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.1rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k13{left:5.55rem;top:16.62rem;width:26.93rem;height:2.7rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.1rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k14{left:10.01rem;top:7.32rem;width:16.2rem;height:3.1rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.4rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre}
+.s-scores .k9{left:0;top:1.23rem;width:34.05rem;height:23.74rem}
+.s-scores .k16>img{width:171.5297%;height:157.0738%;left:-43.3428%;top:-27.6904%}
+.s-scores .k16{left:0.01rem;top:0;width:3.59rem;height:4.2rem}
+.s-scores .k15{left:17.73rem;top:0;width:3.6rem;height:4.2rem}
+.s-scores .k8{left:11rem;top:71rem;width:34.05rem;height:24.97rem}
+}
+@media (max-width:599.98px){
+.s-scores .gv{left:4.75rem;top:0;width:24.1rem;height:96.8rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-scores .gh{top:4.75rem;left:0;height:86.5rem;width:36rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-scores{background:#f5f1ec}
+.s-scores .stage{height:96.8rem}
+.s-scores .k1{left:1.6rem;top:11.2rem;width:26rem;height:10.6rem;font-size:4.8rem;line-height:1.1;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k3{left:4.36rem;top:2.94rem;width:15.2rem;height:5.2rem;font-size:2.3rem;line-height:1.1;letter-spacing:-0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k4{left:0.3rem;top:0.62rem;width:20.07rem;height:10.13rem}
+.s-scores .k2{left:13.6rem;top:22.2rem;width:20.76rem;height:11.31rem}
+.s-scores .k5{left:8rem;top:22.6rem;width:6.17rem;height:4.72rem}
+.s-scores .k6{left:1.6rem;top:36.8rem;width:32.8rem;height:12rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k7{left:1.6rem;top:51.2rem;width:32.8rem;height:12rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:left;white-space:pre-wrap}
+.s-scores .k10>img{width:136.6548%;height:122.9292%;left:-18.2384%;top:-11.5246%}
+.s-scores .k10{left:2.64rem;top:1.41rem;width:27rem;height:19.98rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0)}
+.s-scores .k11>img{width:100%;height:100%;left:0;top:0;object-fit:cover}
+.s-scores .k11{left:1.05rem;top:1.09rem;width:8.64rem;height:8.64rem;transform:matrix(0.9925,0.1219,-0.1219,0.9925,0,0)}
+.s-scores .k12{left:4.83rem;top:12.25rem;width:23.63rem;height:2.03rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:1.8rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k13{left:5rem;top:14.95rem;width:24.23rem;height:2.43rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:1.8rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre-wrap}
+.s-scores .k14{left:9.01rem;top:6.59rem;width:14.8rem;height:2.9rem;transform:matrix(0.9986,-0.0523,0.0523,0.9986,0,0);font-size:2.2rem;line-height:1.3;letter-spacing:0;text-align:left;white-space:pre}
+.s-scores .k9{left:0;top:1.11rem;width:30.65rem;height:21.37rem}
+.s-scores .k16>img{width:171.5297%;height:157.0738%;left:-43.3428%;top:-27.6904%}
+.s-scores .k16{left:0.01rem;top:0;width:3.23rem;height:3.78rem}
+.s-scores .k15{left:15.96rem;top:0;width:3.24rem;height:3.78rem}
+.s-scores .k8{left:2.6rem;top:67.2rem;width:30.65rem;height:22.47rem}
+}

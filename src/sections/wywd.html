@@ -1,0 +1,107 @@
+<!-- What you will do
+     1) intro frame: pinned. "What you will do" splits open on the video, which then fills the screen (js/wywd-intro.js)
+     2) one strip of 4 cards (A B C D) joined by a single string:
+        desktop = drag sideways, tablet = pinned horizontal scroll, mobile = stacked -->
+<section class="sec s-wywd-intro" id="how">
+  <div class="stage">
+    <div class="n grid gv"></div>
+    <div class="n grid gh"></div>
+    <h2 class="n k1">What you</h2>
+    <h2 class="n k2">will do</h2>
+    <div class="n k3 wv" data-wv>
+      <video class="wv__video" src="/assets/wywd/kaleido-v6.mp4" poster="/assets/wywd/kaleido-v6-poster.jpg"
+             preload="metadata" playsinline aria-label="Kaleido: start, see, choose, write"></video>
+    </div>
+    <div class="n wv__bar" data-cursor="arrow">
+      <button class="wv__btn wv__play" type="button" aria-label="Play" data-cursor="pointer">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+      </button>
+      <span class="wv__time"><span data-cur>0:00</span> / <span data-dur>0:00</span></span>
+      <div class="wv__track" data-cursor="pointer" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="wv__fill"></div>
+      </div>
+      <button class="wv__btn wv__mute" type="button" aria-label="Mute" data-cursor="pointer">
+        <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M17.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <input class="wv__vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" data-cursor="pointer">
+    </div>
+  </div>
+</section>
+
+<section class="wywd" id="steps" aria-label="What you will do: four steps">
+  <!-- grid stays put while the cards move over it, so it lines up with the sections above and below -->
+  <div class="wywd__grid wywd__gv" aria-hidden="true"></div>
+  <div class="wywd__grid grid gh wywd__gh" aria-hidden="true"></div>
+  <div class="wywd__viewport" data-wywd>
+    <div class="wywd__track" data-wywd-track>
+
+      <div class="sec panel s-wywd-ab">
+        <div class="stage">
+          <div class="n grid gv"></div>
+          <div class="n grid gh"></div>
+          <article class="n k1 card" data-k="group-25">
+            <div class="n k2"></div>
+            <h3 class="n k3">A.</h3>
+            <p class="n k4">Start with a question</p>
+            <p class="n k5">Pick one you don’t know how to answer yet. Not sure where to find good questions? We chose the latest 500 for you.</p>
+          </article>
+          <article class="n k6 card" data-k="group-26">
+            <div class="n k7"></div>
+            <h3 class="n k8">B.</h3>
+            <p class="n k9">See the structure</p>
+            <p class="n k10">Under every topic there is a structure of the world we live in. Don’t memorize it. Understand it. Soon you will see the same patterns in every question, and you can use them on test day, on a question you have never seen.</p>
+          </article>
+          <img class="n k11" src="/assets/wywd-ab/k11-m.svg" alt="" draggable="false">
+          <img class="n k12" src="/assets/wywd-ab/k12-m.svg" alt="" draggable="false">
+          <div class="n k14"></div>
+          <div class="n k15"></div>
+          <div class="n k16 pin"><img src="/assets/img/c04025d8840bc215.png" alt="" draggable="false"></div>
+          <div class="n k17 pin"><img src="/assets/img/5330489eff3c3df4.png" alt="" draggable="false"></div>
+        </div>
+      </div>
+
+      <div class="sec panel s-wywd-cd">
+        <div class="stage">
+          <div class="n grid gv"></div>
+          <div class="n grid gh"></div>
+          <article class="n k1 card" data-k="group-27">
+            <div class="n k2"></div>
+            <h3 class="n k3">C.</h3>
+            <p class="n k4">Choose your own ideas</p>
+            <p class="n k5">Once you understand the topic from many sides, you can think for yourself, and <span style="color:#111236">pick a side</span> when the question asks you to.</p>
+          </article>
+          <article class="n k6 card" data-k="group-28">
+            <div class="n k7"></div>
+            <h3 class="n k8">D.</h3>
+            <p class="n k9">Write one essay</p>
+            <p class="n k10">It may feel hard at first. Just start with your first sentence and do your best.</p>
+            <div class="n k11" data-k="group-28/group-29">
+              <p class="n k12">From Jan–Feb 2027 · First Essay Free</p>
+              <picture class="n k13"><source media="(max-width:599.98px)" srcset="/assets/wywd-cd/k13-m.svg"><source media="(min-width:600px) and (max-width:1023.98px)" srcset="/assets/wywd-cd/k13-t.svg"><img src="/assets/wywd-cd/k13.svg" alt="" draggable="false"></picture>
+            </div>
+          </article>
+          <picture class="n k16 string"><source media="(min-width:600px) and (max-width:1023.98px)" srcset="/assets/wywd/string-t.svg"><img src="/assets/wywd/string.svg" alt="" draggable="false"></picture>
+          <img class="n k14" src="/assets/wywd-cd/k14-m.svg" alt="" draggable="false">
+          <img class="n k15" src="/assets/wywd-cd/k15-m.svg" alt="" draggable="false">
+          <div class="n k17"></div>
+          <div class="n k18"></div>
+          <div class="n k19 pin"><img src="/assets/img/2e463785d384d7aa.png" alt="" draggable="false"></div>
+          <div class="n k20 pin"><img src="/assets/img/50fbf7a36242da1a.png" alt="" draggable="false"></div>
+          <div class="n k21 note" data-k="group-30">
+            <div class="n k22" data-k="group-30/group-22">
+              <div class="n k23"><img src="/assets/img/2a52ebb2aa4b4acf.png" alt="" draggable="false"></div>
+              <div class="n k24"><img src="/assets/img/128fd22de2bc5e09.png" alt="" draggable="false"></div>
+              <p class="n k25">Pick my own side? Good.</p>
+              <p class="n k26">I don’t like being told what to think.</p>
+              <p class="n k27">Hi it’s Trang!</p>
+            </div>
+            <div class="n k28"><img src="/assets/img/2e463785d384d7aa.png" alt="" draggable="false"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

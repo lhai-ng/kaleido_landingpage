@@ -1,0 +1,161 @@
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: 'Paquito';
+  src: url('/fonts/Paquito-Variable.woff2') format('woff2');
+  font-weight: 300 700; /* named instances: Regular 300, Medium 400, Bold 700 */
+  font-display: swap;
+}
+
+:root {
+  --paq: 'Paquito', Georgia, serif;
+  --cav: 'Caveat', 'Comic Sans MS', cursive;
+  --cor: 'Cormorant', Georgia, serif;
+  --ink: #111236;
+  --paper: #f5f1ec;
+}
+
+/*
+  Scaling model
+  Each breakpoint is laid out on its Figma design width and scaled to the viewport:
+  1rem = 10 design px.   desktop design 1440 · tablet 768 · mobile 360
+  The root size is also set from JS (clientWidth, so the scrollbar is excluded);
+  these rules are the no-JS fallback.
+*/
+html { font-size: calc(100vw / 144); }
+@media (min-width: 600px) and (max-width: 1023.98px) { html { font-size: calc(100vw / 76.8); } }
+@media (max-width: 599.98px) { html { font-size: calc(100vw / 36); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--paq);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+
+/* ---------- Generated layout primitives ---------- */
+.sec { position: relative; overflow: clip; }
+.stage { position: relative; width: 144rem; margin: 0 auto; }
+@media (min-width: 600px) and (max-width: 1023.98px) { .stage { width: 76.8rem; } }
+@media (max-width: 599.98px) { .stage { width: 36rem; } }
+
+.n { position: absolute; display: block; margin: 0; transform-origin: 0 0; }
+.n > img { position: absolute; max-width: none; }
+img.n, picture.n > img { width: 100%; height: 100%; }
+picture.n > img { position: static; }
+.grid { pointer-events: none; }
+.ti { display: block; }
+
+a.n { cursor: pointer; }
+
+/* One grid for the whole page: vertical lines share the same columns in every section (4.75rem + n x 4.8rem),
+   horizontal lines run edge to edge and their phase is set from the page position in src/js/grid.js,
+   so the rows continue across section joins instead of restarting in each section. */
+.sec .grid.gh { top: 0 !important; height: 100% !important; }
+
+/* grid lines drawn by src/js/grid.js (device-pixel snapped); the CSS gradient is only the fallback */
+.grid.is-drawn, .wywd__gv.is-drawn { background: none !important; }
+.grid > i, .wywd__gv > i { position: absolute; display: block; background: currentColor; }
+.grid.gv > i, .wywd__gv > i { top: 0; bottom: 0; }
+.grid.gh > i { left: 0; right: 0; }
+
+/* Custom scrollbar (src/js/scrollbar.js): native bar hidden, only a navy thumb floats on the right edge */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.sbar {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1000;
+  width: 14px; /* hit area */
+}
+.sbar__thumb {
+  position: absolute; top: 0; right: 3px;
+  width: 6px; border-radius: 6px;
+  background: var(--ink);
+  opacity: 0.35;
+  cursor: grab; touch-action: none;
+  transition: opacity .3s ease, width .2s ease, right .2s ease, background-color .25s ease;
+}
+.sbar.is-on-dark .sbar__thumb { background: var(--paper); }
+.sbar.is-active .sbar__thumb { opacity: 0.85; }
+.sbar:hover .sbar__thumb, .sbar.is-drag .sbar__thumb { opacity: 1; width: 8px; right: 3px; }
+.sbar.is-drag .sbar__thumb { cursor: grabbing; }
+html.is-sbar-drag, html.is-sbar-drag * { user-select: none; cursor: grabbing !important; }
+/* touch screens: thin, only while scrolling */
+@media (hover: none) {
+  .sbar { pointer-events: none; width: 8px; }
+  .sbar__thumb { width: 4px; right: 2px; opacity: 0; }
+  .sbar.is-active .sbar__thumb { opacity: 0.6; }
+}
+
+/* site cursor (public/assets/cursor/arrow.png), hotspot on the arrow tip; links keep the hand pointer */
+html {
+  cursor: url(/assets/cursor/arrow.png) 2 2, auto;
+  cursor: -webkit-image-set(url(/assets/cursor/arrow.png) 1x, url(/assets/cursor/arrow@2x.png) 2x, url(/assets/cursor/arrow@3x.png) 3x) 2 2, auto;
+}
+
+/* Arrow buttons: on hover the arrow slides out to the right (clipped), the label moves right
+   and a second arrow slides in from the left. The wrapper keeps the same width throughout. */
+.arw {
+  --gap: .55em; --w: 1em; --shift: calc(var(--w) + var(--gap));
+  position: relative; display: inline-flex; align-items: baseline; gap: var(--gap);
+  overflow: hidden; vertical-align: bottom;
+  padding: .12em 0; margin: -.12em 0; /* room for ascenders/descenders inside the clip */
+}
+.arw__txt { white-space: nowrap; }
+.arw__in, .arw__out { display: inline-block; width: var(--w); text-align: center; font-weight: 700; }
+.arw__in { position: absolute; left: 0; transform: translateX(calc(-1 * var(--shift))); }
+.arw__in, .arw__txt, .arw__out { transition: transform .45s cubic-bezier(.65,0,.25,1); }
+a:hover .arw__in, a:focus-visible .arw__in { transform: translateX(0); }
+a:hover .arw__txt, a:focus-visible .arw__txt,
+a:hover .arw__out, a:focus-visible .arw__out { transform: translateX(var(--shift)); }
+@media (prefers-reduced-motion: reduce) { .arw__in, .arw__txt, .arw__out { transition: none; } }
+
+/* JS cursor (src/js/cursor.js): system cursor hidden, images follow the pointer */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cur { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; width: 0; height: 0; }
+.cur__img { position: absolute; display: block; max-width: none; will-change: transform; }
+/* "Drag" label (Figma Frame 6: 80 x 32, #675BA4, Paquito 300 16px), 12px under the hand (hand bottom is 17px below the hotspot) */
+.cur__label {
+  position: absolute; left: 0; top: 29px; min-width: 80px; padding: 0 16px; height: 32px; border-radius: 50px; /* centred by cursor.js (xPercent -50) */
+  display: flex; align-items: center; justify-content: center; transform-origin: 50% 0;
+  background: #675ba4; color: #f5f1ec;
+  font-family: var(--paq); font-weight: 300; font-variation-settings: 'wght' 300; font-size: 16px; line-height: 1.5; letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+/* Page-load intro (js/intro.js): words rise out of a clipping mask */
+.intro .s-hero .k1, .intro .s-hero .ti, .intro .s-hero .k22, .intro .s-hero :is(.k6, .k10, .k16), .intro [data-nav] { visibility: hidden; }
+.rv { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.1em 0 0.18em; margin: -0.1em 0 -0.18em; }
+.rv__i { display: inline-block; will-change: transform; }
+.rv, .rv__i { text-decoration: inherit; text-underline-offset: inherit; }
+/* stop-motion boil (js/boil.js): each word can move on its own */
+.bw { display: inline-block; text-decoration: inherit; }   /* underlined links keep their line under each word */
+
+/* section tones (js/section-tones.js): grid line colour as a variable so it can blend between sections */
+.sec.s-scores, .sec.s-pricing { --gc: rgba(17,18,54,0.1); }
+.sec.s-wontdark { --gc: rgba(245,241,236,0.1); }
+.sec:is(.s-scores, .s-wontdark, .s-pricing) .grid.gv { background-image: linear-gradient(90deg, var(--gc) 0 max(1px,0.1rem), transparent 0); }
+.sec:is(.s-scores, .s-wontdark, .s-pricing) .grid.gh { background-image: linear-gradient(180deg, var(--gc) 0 max(1px,0.1rem), transparent 0); }
+.logo-wipe { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; visibility: hidden; }
+/* js/section-tones.js: the beta section lies over the last screen of "A note on scores", shown through the logo's dot */
+.s-beta.is-reveal { margin-top: -100vh; z-index: 2; clip-path: circle(0px at 50% 100%); }
+/* the beta section fills the screen it opens onto (screens taller than its design frame): grid to the bottom, content centred */
+.s-beta .stage { min-height: 100vh; }
+.s-beta .grid.gv { height: 100% !important; }
+.s-beta { --bh: 90rem; }
+@media (max-width: 1023.98px) { .s-beta { --bh: 102.4rem; } }
+@media (max-width: 599.98px) { .s-beta { --bh: 80rem; } }
+.s-beta .stage > :not(.grid) { translate: 0 calc(max(0px, 100vh - var(--bh)) / 2); }
+/* js/footer-reveal.js: the page sits above the footer, which slides out from under it */
+.has-footer-reveal main { position: relative; z-index: 1; }
+.has-footer-reveal .s-footer { z-index: 0; }
+/* js/boil.js: while underlined text boils, its underline is drawn as one wobbling stroke instead */
+.ul-boil, .ul-boil * { text-decoration-color: transparent !important; }
+/* no sideways scroll from sub-pixel overhang (clip, unlike hidden, makes no scroll container) */
+html { overflow-x: clip; }

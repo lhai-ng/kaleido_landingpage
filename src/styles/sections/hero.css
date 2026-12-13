@@ -1,0 +1,112 @@
+/* generated from Figma: 2063:61 / 2084:61 / 2096:61 */
+.s-hero .k1{font-family:var(--paq);font-weight:400;color:#111236}
+.s-hero .k4,.s-hero .k7,.s-hero .k8,.s-hero .k11,.s-hero .k12,.s-hero .k14,.s-hero .k17,.s-hero .k18{font-family:var(--paq);font-weight:300;color:rgba(17,18,54,0.8);display:flex;flex-direction:column;justify-content:center}
+.s-hero .k21{font-family:var(--paq);font-weight:400;color:#f5f1ec}
+.s-hero .k22{font-family:var(--paq);font-weight:300;color:#111236;text-decoration-line:underline}
+.s-hero .avatar{overflow:hidden}
+.s-hero .avatar>img{width:115.3846%;height:100%;left:-7.6923%;top:0%}
+@media (min-width:1024px){
+.s-hero .gv{left:4.75rem;top:0;width:134.5rem;height:130rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-hero .gh{top:4.75rem;left:0;height:120.1rem;width:144rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-hero{background:#f5f1ec}
+.s-hero .stage{height:130rem}
+.s-hero .k1{left:24.4rem;top:18.4rem;width:95.2rem;height:22rem;font-size:10rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k4{left:5.3rem;top:0.05rem;width:11.6rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k6{left:0;top:0.1rem;width:4.8rem;height:4.8rem;background:#c2bddb;border-radius:1rem}
+.s-hero .k7{left:0;top:0.1rem;width:4.8rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k5{left:18.5rem;top:0;width:4.8rem;height:4.9rem}
+.s-hero .k8{left:24.9rem;top:0.05rem;width:2.8rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k10{left:0;top:0.1rem;width:32rem;height:4.8rem;background:#badedc;border-radius:5rem}
+.s-hero .k11{left:0;top:0.1rem;width:32rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k9{left:29.3rem;top:0;width:32rem;height:4.9rem}
+.s-hero .k12{left:62.9rem;top:0.05rem;width:12.4rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k3{left:0;top:0;width:80.6rem;height:4.9rem}
+.s-hero .k14{left:0;top:0.05rem;width:29.6rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k16{left:0.6rem;top:0.1rem;width:14rem;height:4.8rem;background:#ddbbc7;border-radius:0.2rem}
+.s-hero .k17{left:0.6rem;top:0.1rem;width:14rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k15{left:31.2rem;top:0;width:14.6rem;height:4.9rem}
+.s-hero .k18{left:47.4rem;top:0.05rem;width:12rem;height:4.8rem;font-size:3.2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k13{left:10.6rem;top:6.5rem;width:59.4rem;height:4.9rem}
+.s-hero .k2{left:31.6rem;top:46.4rem;width:80.6rem;height:11.4rem}
+.s-hero .k20{left:0;top:0;width:36rem;height:7.2rem;background:#111236}
+.s-hero .k21{left:4.8rem;top:2.1rem;width:26.4rem;height:3rem;font-size:2.4rem;line-height:1.2;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k19{left:54rem;top:64rem;width:36rem;height:7.2rem}
+.s-hero .k22{left:50rem;top:73.6rem;width:44.4rem;height:3rem;font-size:2rem;line-height:1.5;letter-spacing:0.02em;text-align:center;white-space:pre}
+.s-hero .k23{left:22rem;top:89.6rem;width:15.6rem;height:18rem}
+.s-hero .k24{left:13.8rem;top:103.803rem;width:15.6rem;height:18rem}
+.s-hero .k25{left:106.4rem;top:89.6rem;width:15.6rem;height:18rem}
+.s-hero .k26{left:114.6rem;top:103.803rem;width:15.6rem;height:18rem}
+.s-hero .k27{left:64rem;top:89.2rem;width:15.6rem;height:18rem}
+.s-hero .k28{left:55.8rem;top:103.403rem;width:15.6rem;height:18rem}
+.s-hero .k29{left:72.2rem;top:103.403rem;width:15.6rem;height:18rem}
+}
+@media (min-width:600px) and (max-width:1023.98px){
+.s-hero .gv{left:4.75rem;top:0;width:67.3rem;height:102.4rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-hero .gh{top:4.75rem;left:0;height:91.3rem;width:76.8rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-hero{background:#f5f1ec}
+.s-hero .stage{height:102.4rem}
+.s-hero .k1{left:2rem;top:16.8rem;width:72.8rem;height:17.6rem;font-size:8rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k4{left:4.47rem;top:0.04rem;width:9.79rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k6{left:0;top:0.08rem;width:4.05rem;height:4.05rem;background:#c2bddb;border-radius:0.84rem}
+.s-hero .k7{left:0;top:0.08rem;width:4.05rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k5{left:15.61rem;top:0;width:4.05rem;height:4.13rem}
+.s-hero .k8{left:21.01rem;top:0.04rem;width:2.36rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k10{left:0;top:0.08rem;width:27rem;height:4.05rem;background:#badedc;border-radius:4.22rem}
+.s-hero .k11{left:0;top:0.08rem;width:27rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k9{left:24.72rem;top:0;width:27rem;height:4.13rem}
+.s-hero .k12{left:53.07rem;top:0.04rem;width:10.46rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k3{left:0;top:0;width:68.01rem;height:4.13rem}
+.s-hero .k14{left:0;top:0.04rem;width:24.98rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k16{left:0.51rem;top:0.08rem;width:11.81rem;height:4.05rem;background:#ddbbc7;border-radius:0.17rem}
+.s-hero .k17{left:0.51rem;top:0.08rem;width:11.81rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k15{left:26.33rem;top:0;width:12.32rem;height:4.13rem}
+.s-hero .k18{left:39.99rem;top:0.04rem;width:10.13rem;height:4.05rem;font-size:2.7rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k13{left:8.94rem;top:5.48rem;width:50.12rem;height:4.13rem}
+.s-hero .k2{left:4.4rem;top:38.4rem;width:68.01rem;height:9.62rem}
+.s-hero .k20{left:0;top:0;width:36rem;height:7.2rem;background:#111236}
+.s-hero .k21{left:4.8rem;top:1.6rem;width:26.4rem;height:3.6rem;font-size:3rem;line-height:1.2;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k19{left:20.4rem;top:52.8rem;width:36rem;height:7.2rem}
+.s-hero .k22{left:20.6rem;top:61.6rem;width:35.5rem;height:2.4rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:center;white-space:pre}
+.s-hero .k23{left:7.2rem;top:70.6rem;width:10rem;height:11.6rem}
+.s-hero .k24{left:1.95rem;top:79.693rem;width:10rem;height:11.6rem}
+.s-hero .k25{left:59.6rem;top:70.6rem;width:10rem;height:11.6rem}
+.s-hero .k26{left:64.85rem;top:79.693rem;width:10rem;height:11.6rem}
+.s-hero .k27{left:33.2rem;top:70.4rem;width:10rem;height:11.6rem}
+.s-hero .k28{left:27.95rem;top:79.493rem;width:10rem;height:11.6rem}
+.s-hero .k29{left:38.45rem;top:79.493rem;width:10rem;height:11.6rem}
+}
+@media (max-width:599.98px){
+.s-hero .gv{left:4.75rem;top:0;width:24.1rem;height:88rem;background:linear-gradient(90deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/4.8rem 100%}
+.s-hero .gh{top:4.75rem;left:0;height:76.9rem;width:36rem;background:linear-gradient(180deg,rgba(17,18,54,0.1) 0 max(1px,0.1rem),transparent 0) 0 0/100% 4.8rem}
+.s-hero{background:#f5f1ec}
+.s-hero .stage{height:88rem}
+.s-hero .k1{left:1.6rem;top:12rem;width:32.8rem;height:15.9rem;font-size:4.8rem;line-height:1.1;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k4{left:9.4rem;top:0.03rem;width:7.25rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k6{left:0;top:0.06rem;width:3rem;height:3rem;background:#c2bddb;border-radius:0.63rem}
+.s-hero .k7{left:0;top:0.06rem;width:3rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k5{left:17.65rem;top:0;width:3rem;height:3.06rem}
+.s-hero .k8{left:21.65rem;top:0.03rem;width:1.75rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k10{left:0;top:0.06rem;width:20rem;height:3rem;background:#badedc;border-radius:3.12rem}
+.s-hero .k11{left:0;top:0.06rem;width:20rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k9{left:2.03rem;top:3.86rem;width:20rem;height:3.06rem}
+.s-hero .k12{left:23.03rem;top:3.89rem;width:7.75rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k3{left:0;top:0;width:32.8rem;height:6.93rem}
+.s-hero .k14{left:2.09rem;top:0.03rem;width:18.5rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k16{left:0.38rem;top:0.06rem;width:8.75rem;height:3rem;background:#ddbbc7;border-radius:0.13rem}
+.s-hero .k17{left:0.38rem;top:0.06rem;width:8.75rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k15{left:21.59rem;top:0;width:9.13rem;height:3.06rem}
+.s-hero .k18{left:12.65rem;top:3.86rem;width:7.5rem;height:3rem;font-size:2rem;line-height:1.6;letter-spacing:0;text-align:center;white-space:pre-wrap}
+.s-hero .k13{left:0;top:7.93rem;width:32.8rem;height:6.86rem}
+.s-hero .k2{left:1.6rem;top:31.2rem;width:32.8rem;height:14.79rem}
+.s-hero .k20{left:0;top:0;width:21.4rem;height:5.2rem;background:#111236}
+.s-hero .k21{left:2.8rem;top:1.6rem;width:15.7rem;height:2.2rem;font-size:1.8rem;line-height:1.2;letter-spacing:0;text-align:center;white-space:pre}
+.s-hero .k19{left:7.4rem;top:49.2rem;width:21.4rem;height:5.2rem}
+.s-hero .k22{left:1.6rem;top:55.6rem;width:32.8rem;height:4.8rem;font-size:1.6rem;line-height:1.5;letter-spacing:0.02em;text-align:center;white-space:pre-wrap}
+.s-hero .k23{left:9.8rem;top:65.2rem;width:8rem;height:9.2rem}
+.s-hero .k24{left:1.4rem;top:65.2rem;width:8rem;height:9.2rem}
+.s-hero .k25{left:14rem;top:72.475rem;width:8rem;height:9.2rem}
+.s-hero .k26{left:22.4rem;top:72.475rem;width:8rem;height:9.2rem}
+.s-hero .k27{left:26.6rem;top:65.2rem;width:8rem;height:9.2rem}
+.s-hero .k28{left:18.2rem;top:65.2rem;width:8rem;height:9.2rem}
+.s-hero .k29{left:5.6rem;top:72.475rem;width:8rem;height:9.2rem}
+}

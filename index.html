@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaleido — IELTS Writing Task 2, band 7+</title>
+  <meta name="description" content="Kaleido helps you write band 7+ IELTS Task 2 essays: ideas before you write, a coach while you write, a band score after.">
+  <link rel="icon" type="image/svg+xml" href="/assets/kaleido-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cormorant:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/Paquito-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // set the root scale before first paint (1rem = 10 design px), see src/styles/base.css
+    (function () {
+      var d = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+      function s() { var w = d.clientWidth || innerWidth; d.style.fontSize = (w / (w >= 1024 ? 144 : w >= 600 ? 76.8 : 36)) + 'px'; }
+      s(); addEventListener('resize', s);
+      // the scrollbar appearing changes clientWidth without a resize event
+      if (window.ResizeObserver) new ResizeObserver(s).observe(d);
+    })();
+  </script>
+</head>
+<body>
+  <!-- @include sections/nav.html -->
+  <main>
+    <!-- @include sections/hero.html -->
+    <!-- @include sections/think.html -->
+    <!-- @include sections/wywd.html -->
+    <!-- @include sections/get.html -->
+    <!-- @include sections/wontlight.html -->
+    <!-- @include sections/scores.html -->
+    <!-- @include sections/beta.html -->
+    <!-- @include sections/wontdark.html -->
+    <!-- @include sections/pricing.html -->
+    <!-- @include sections/faq.html -->
+    <!-- @include sections/founder.html -->
+  </main>
+  <!-- @include sections/footer.html -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
